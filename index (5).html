@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Form with JavaScript Validation">
+    <title>Contact Form - JavaScript Validation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1>Get In Touch</h1>
+            <p class="subtitle">Fill out the form below and we'll get back to you as soon as possible.</p>
+        </header>
+
+        <!-- Contact Form -->
+        <div class="form-container">
+            <form id="contactForm" novalidate>
+                <!-- Name Field -->
+                <div class="form-group">
+                    <label for="name">
+                        Full Name <span class="required">*</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="name" 
+                        name="name" 
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                    >
+                    <div class="error-message" id="nameError"></div>
+                    <div class="success-message" id="nameSuccess"></div>
+                </div>
+
+                <!-- Email Field -->
+                <div class="form-group">
+                    <label for="email">
+                        Email Address <span class="required">*</span>
+                    </label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                    >
+                    <div class="error-message" id="emailError"></div>
+                    <div class="success-message" id="emailSuccess"></div>
+                </div>
+
+                <!-- Phone Field (Optional) -->
+                <div class="form-group">
+                    <label for="phone">
+                        Phone Number <span class="optional">(Optional)</span>
+                    </label>
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        name="phone" 
+                        placeholder="Enter your phone number"
+                        autocomplete="tel"
+                    >
+                    <div class="error-message" id="phoneError"></div>
+                    <div class="success-message" id="phoneSuccess"></div>
+                </div>
+
+                <!-- Subject Field -->
+                <div class="form-group">
+                    <label for="subject">
+                        Subject <span class="required">*</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="subject" 
+                        name="subject" 
+                        placeholder="What is this regarding?"
+                    >
+                    <div class="error-message" id="subjectError"></div>
+                    <div class="success-message" id="subjectSuccess"></div>
+                </div>
+
+                <!-- Message Field -->
+                <div class="form-group">
+                    <label for="message">
+                        Message <span class="required">*</span>
+                    </label>
+                    <textarea 
+                        id="message" 
+                        name="message" 
+                        rows="6" 
+                        placeholder="Type your message here..."
+                    ></textarea>
+                    <div class="character-count">
+                        <span id="charCount">0</span> / 500 characters
+                    </div>
+                    <div class="error-message" id="messageError"></div>
+                    <div class="success-message" id="messageSuccess"></div>
+                </div>
+
+                <!-- Terms and Conditions Checkbox -->
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input 
+                            type="checkbox" 
+                            id="terms" 
+                            name="terms"
+                        >
+                        <span class="checkmark"></span>
+                        I agree to the <a href="#" target="_blank">Terms and Conditions</a> <span class="required">*</span>
+                    </label>
+                    <div class="error-message" id="termsError"></div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="form-group">
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <span class="btn-text">Send Message</span>
+                        <span class="btn-loader" id="btnLoader"></span>
+                    </button>
+                </div>
+
+                <!-- Reset Button -->
+                <div class="form-group">
+                    <button type="button" class="reset-btn" id="resetBtn">
+                        Clear Form
+                    </button>
+                </div>
+            </form>
+
+            <!-- Success Modal -->
+            <div class="modal" id="successModal">
+                <div class="modal-content">
+                    <div class="modal-icon success">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h2>Message Sent Successfully!</h2>
+                    <p>Thank you for contacting us. We'll get back to you soon.</p>
+                    <button class="modal-btn" id="closeModal">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Stats (for demonstration) -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-number" id="validationAttempts">0</div>
+                <div class="stat-label">Validation Attempts</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="validSubmissions">0</div>
+                <div class="stat-label">Valid Submissions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="errorCount">0</div>
+                <div class="stat-label">Total Errors</div>
+            </div>
+        </div>
+
+        <!-- Information Section -->
+        <div class="info-section">
+            <h2>Form Validation Rules</h2>
+            <ul class="rules-list">
+                <li><strong>Name:</strong> Must be at least 2 characters, letters and spaces only</li>
+                <li><strong>Email:</strong> Must be a valid email format (e.g., user@example.com)</li>
+                <li><strong>Phone:</strong> Optional, but if provided must be 10+ digits</li>
+                <li><strong>Subject:</strong> Must be at least 5 characters</li>
+                <li><strong>Message:</strong> Must be between 10 and 500 characters</li>
+                <li><strong>Terms:</strong> Must be checked to submit</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
